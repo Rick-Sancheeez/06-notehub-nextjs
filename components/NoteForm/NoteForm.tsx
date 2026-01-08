@@ -39,7 +39,7 @@ export default function NoteForm({onClose, currentPage, query}: NoteFormProps) {
     const mutation = useMutation({
         mutationFn: (note: NoteFormValues) => createNote(note),
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ["notes", currentPage, query] });
+            queryClient.invalidateQueries({ queryKey: ["notes", query, currentPage] });
             onClose(); 
         }
     });

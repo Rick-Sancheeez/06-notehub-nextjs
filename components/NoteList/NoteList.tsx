@@ -18,7 +18,7 @@ export default function NoteList({notes, currentPage, query}: NoteListProps) {
     const mutation = useMutation({
         mutationFn: async (id: string) => deleteNote(id),
         onSuccess: () => {
-            queryClient.invalidateQueries({queryKey: ['notes', currentPage, query]});
+            queryClient.invalidateQueries({queryKey: ['notes', query, currentPage]});
         },
     });
 

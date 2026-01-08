@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useDebouncedCallback } from "use-debounce";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import { fetchNotes } from "@/lib/api";
 
@@ -27,9 +27,10 @@ export default function NotesPageClient({
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const { data } = useQuery({
-    queryKey: ["notes", page, query],
+    queryKey: ["notes", query, page],
     queryFn: () => fetchNotes(query, page),
     refetchOnMount: false,
+    placeholderData: keepPreviousData,
   });
 
 const handleSearch = useDebouncedCallback(
@@ -47,14 +48,14 @@ const handleSearch = useDebouncedCallback(
     <button className={css.button} onClick={() => setIsModalOpen(true)}>
       Create note +
     </button>
-    <Pagination
+    { data && data.totalPages > 1 && (<Pagination
       currentPage={page}
-      totalPages={data?.totalPages ?? 1}
+      totalPages={data.totalPages ?? 1}
       setPage={setPage}
-    />
+    /> )} 
   </div>
 
-  <NoteList notes={data?.notes ?? []} query={query} currentPage={page} />
+  {data && data.notes.length >= 1 && (<NoteList notes={data.notes} query={query} currentPage={page} />) }
 
 
   {isModalOpen && (

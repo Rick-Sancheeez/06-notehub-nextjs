@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import css from './Home.module.css';
 import TanStackProvider from "@/components/TanStackProvider/TanStackProvider";
 import Header from "@/components/Header/Header";
 import Footer from '@/components/Footer/Footer'
@@ -29,11 +30,15 @@ export default function RootLayout({
   return (
     <html lang="en">
         <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        <TanStackProvider > 
-        <Header />
-          {children}
-        <Footer />  
-        </TanStackProvider>
+
+          <TanStackProvider > 
+            <Header />
+              <main className={css.main}>
+                {children}
+              </main>
+              <Footer />  
+          </TanStackProvider>
+    
         </body>
     </html>
   );
