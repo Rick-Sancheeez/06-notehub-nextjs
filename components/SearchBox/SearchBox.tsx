@@ -1,7 +1,7 @@
 import css from './SearchBox.module.css'
 
 interface SearchBoxProps {
-    getQuery: (event: React.ChangeEvent<HTMLInputElement>) => void;
+    getQuery: (query: string) => void;
 }
 
 export default function SearchBox({getQuery} : SearchBoxProps) {
@@ -10,7 +10,7 @@ export default function SearchBox({getQuery} : SearchBoxProps) {
             className={css.input}
             type="text"
             placeholder="Search notes"
-            onChange={getQuery}
+            onChange={(event) => getQuery(event.target.value)}
         />
     );
 }

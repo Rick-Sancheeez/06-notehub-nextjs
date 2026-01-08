@@ -33,13 +33,13 @@ export default function NotesPageClient({
     placeholderData: keepPreviousData,
   });
 
-const handleSearch = useDebouncedCallback(
-  (e: React.ChangeEvent<HTMLInputElement>) => {
-    setQuery(e.target.value);
-    setPage(1);
-  },
-  300
-);
+  const handleSearch = useDebouncedCallback(
+    (query) => {
+      setQuery(query);
+      setPage(1);
+    },
+    300
+  );
 
   return (
    <div className={css.app}>
@@ -55,15 +55,13 @@ const handleSearch = useDebouncedCallback(
     /> )} 
   </div>
 
-  {data && data.notes.length >= 1 && (<NoteList notes={data.notes} query={query} currentPage={page} />) }
+  {data && data.notes.length >= 1 && (<NoteList notes={data.notes} />) }
 
 
   {isModalOpen && (
     <Modal onClose={() => setIsModalOpen(false)}>
       <NoteForm
         onClose={() => setIsModalOpen(false)}
-        currentPage={page}
-        query={query}
       />
     </Modal>
   )}

@@ -28,18 +28,16 @@ const initialValues: NoteFormValues = {
 
 interface NoteFormProps {
     onClose: () => void;
-    currentPage: number;
-    query: string;
 };
 
-export default function NoteForm({onClose, currentPage, query}: NoteFormProps) {
+export default function NoteForm({onClose}: NoteFormProps) {
 
     const queryClient = useQueryClient();
 
     const mutation = useMutation({
         mutationFn: (note: NoteFormValues) => createNote(note),
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ["notes", query, currentPage] });
+            queryClient.invalidateQueries({ queryKey: ["notes"] });
             onClose(); 
         }
     });

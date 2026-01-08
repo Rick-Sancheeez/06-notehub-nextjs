@@ -7,18 +7,16 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 interface NoteListProps {
     notes: Note[];
-    currentPage: number;
-    query: string;
 };
 
-export default function NoteList({notes, currentPage, query}: NoteListProps) {
+export default function NoteList({notes}: NoteListProps) {
    
    const queryClient = useQueryClient();
 
     const mutation = useMutation({
         mutationFn: async (id: string) => deleteNote(id),
         onSuccess: () => {
-            queryClient.invalidateQueries({queryKey: ['notes', query, currentPage]});
+            queryClient.invalidateQueries({queryKey: ['notes']});
         },
     });
 
